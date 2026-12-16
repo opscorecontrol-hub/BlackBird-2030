@@ -5,19 +5,36 @@ Hetzner server was decommissioned. Pricing tiers ($47 / $97 / $197) come from
 the original project index in `~/Projects/portfolio-site/index.html`; no
 earlier code or product spec was found on this machine.
 
-Status: **scaffold only.** Landing page with pricing tiers. No accounts,
-no payments, no backend yet.
+Status: **functional SPA with client-side auth stub.** Landing page, pricing,
+signup (localStorage-based), member dashboard, profile, community content,
+and billing pages. No real backend, auth provider, or payments yet.
 
 ## Run
 
 ```sh
 npm install
-npm run dev      # local dev server
+npm run dev      # local dev server (port 5173)
 npm run build    # production build to dist/
 npm run preview  # preview the build
 ```
 
 Stack: React 18 + Vite 6 (same versions as the local hexsec-blueprint).
+
+## Pages
+
+- `/` — Home with hero and tier preview
+- `/pricing` — Three tiers (Starter $47, Growth $97, Scale $197) with feature lists
+- `/signup` — Email + tier selection; stores in localStorage
+- `/member` — Dashboard showing current tier features
+- `/profile` — Email and tier display
+- `/content` — Community resources (guides, articles, webinars)
+- `/billing` — Current plan and billing amount (payment placeholder)
+- `/logout` — Clears localStorage and redirects home
+
+## Tunnel
+
+Temporary public tunnel via localtunnel:
+https://flat-kiwis-pay.loca.lt
 
 ## Open decisions (owner input needed before building further)
 
