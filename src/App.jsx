@@ -1,5 +1,5 @@
 import React from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { HashRouter, Routes, Route } from 'react-router-dom'
 import './index.css'
 import { AuthProvider } from './auth'
 import Nav from './components/Nav'
@@ -16,7 +16,7 @@ import { useAuth as useBlackbirdAuth } from './auth'
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Nav />
         <Routes>
           <Route path="/" element={<Home />} />
@@ -28,7 +28,7 @@ export default function App() {
           <Route path="/billing" element={<Billing />} />
           <Route path="/logout" element={<Logout />} />
         </Routes>
-      </BrowserRouter>
+      </HashRouter>
     </AuthProvider>
   )
 }
